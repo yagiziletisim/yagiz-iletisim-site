@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Yağız İletişim</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img class="brand-logo" src="assets/yagiz-iletisim-logo.jpeg" alt="Yağız İletişim logosu"></div><button id="accountBtn" class="ghost">Hesabım</button></header>
+<main>
+<section id="home" class="page active">
+  <div class="hero"><span class="eyebrow">MALKARA • TEKİRDAĞ</span><h1>Telefonun için<br><em>güvenilir çözüm.</em></h1><p>Servis talebi oluştur, tamir sürecini takip et ve ürünleri keşfet.</p><div class="actions"><button class="primary" data-go="service">Servis talebi oluştur</button><button class="outline" data-go="tracking">Servisimi takip et</button></div><div class="hero-orb" aria-hidden="true"></div></div>
+  <div class="section-head"><div><span class="eyebrow">HİZMETLERİMİZ</span><h2>Yanındayız.</h2></div></div>
+  <div class="tiles"><button class="tile" data-go="service"><span>🛠️</span><b>Teknik servis</b><small>Onarım talebi oluştur</small></button><button class="tile" data-go="products"><span>📱</span><b>Ürün kataloğu</b><small>Kılıf, aksesuar ve daha fazlası</small></button><button class="tile" data-go="tracking"><span>📦</span><b>Servis takibi</b><small>Onarım durumunu görüntüle</small></button><button class="tile" data-go="rewards"><span>⭐</span><b>Avantajlar</b><small>Puan ve kampanyalar</small></button></div>
+  <div class="contact"><div><span class="eyebrow">BİZE ULAŞ</span><h3>Bir sorunun mu var?</h3><p>WhatsApp üzerinden bize ulaş.</p></div><a class="primary linkbtn" href="https://wa.me/905424661159" target="_blank" rel="noreferrer">WhatsApp</a></div>
+</section>
+<section id="service" class="page">
+  <div class="page-title"><span class="eyebrow">TEKNİK SERVİS</span><h1>Servis talebi</h1><p>Cihaz bilgilerini ve arızayı yaz, seninle iletişime geçelim.</p></div>
+  <form id="serviceForm" class="panel">
+    <label>Cihaz modeli<input name="device_model" required placeholder="Örn. iPhone 13"></label>
+    <label>Arıza açıklaması<textarea name="issue_description" required rows="4" placeholder="Cihazdaki sorunu anlat..."></textarea></label>
+    <label>Telefon numarası<input name="contact_phone" required inputmode="tel" placeholder="05xx xxx xx xx"></label>
+    <button class="primary full">Servis talebini gönder</button>
+    <p class="hint">Talep oluşturmak için hesabınla giriş yapman gerekir.</p>
+  </form>
+</section>
+<section id="tracking" class="page">
+  <div class="page-title"><span class="eyebrow">SÜREÇ TAKİBİ</span><h1>Servis durumum</h1><p>Hesabına ait servis kayıtları burada görünür.</p></div>
+  <div id="myServices" class="stack"><div class="empty">Kayıtları görmek için giriş yap.</div></div>
+</section>
+<section id="products" class="page">
+  <div class="page-title"><span class="eyebrow">MAĞAZA</span><h1>Ürün kataloğu</h1><p>Beğendiğin ürün için WhatsApp'tan sipariş sor.</p></div>
+  <div id="productGrid" class="product-grid"><div class="empty">Ürünler yükleniyor…</div></div>
+</section>
+<section id="rewards" class="page">
+  <div class="page-title"><span class="eyebrow">YAĞIZ İLETİŞİM CLUB</span><h1>Avantajların</h1><p>Puan ve kampanyaların bu alanda görüntülenir.</p></div>
+  <div class="reward-card"><span>⭐</span><h2>Alışveriş yaptıkça kazan</h2><p>Puan programı ve kişiye özel kampanyalar yakında hesabına bağlanacak.</p></div>
+  <div id="campaignList" class="stack"></div>
+</section>
+<section id="account" class="page">
+  <div class="page-title"><span class="eyebrow">HESAP</span><h1>Hesabım</h1><p>Servis kayıtların için giriş yap veya hesap oluştur.</p></div>
+  <div id="authBox" class="panel">
+    <div class="tabs"><button class="tab active" data-auth="login">Giriş yap</button><button class="tab" data-auth="signup">Kayıt ol</button></div>
+    <form id="authForm"><label>E-posta<input type="email" name="email" required placeholder="ornek@mail.com"></label><label>Şifre<input type="password" name="password" required minlength="6" placeholder="En az 6 karakter"></label><button class="primary full">Devam et</button></form>
+    <p id="authMessage" class="hint"></p>
+  </div>
+  <div id="profileBox" class="panel hidden"><b id="userEmail"></b><p class="hint">Hesabın açık.</p><button id="logoutBtn" class="outline full">Çıkış yap</button></div>
+</section>
+<section id="admin" class="page">
+  <div class="page-title"><span class="eyebrow">YÖNETİM</span><h1>İşletme paneli</h1><p>Servis kayıtlarını ve ürünlerini yönet.</p></div>
+  <div id="adminGate" class="panel"><p>Yönetim paneline erişmek için yönetici hesabıyla giriş yap.</p><button class="primary" data-go="account">Hesaba git</button></div>
+  <div id="adminContent" class="hidden">
+    <div class="stats"><div><small>Toplam servis</small><b id="statServices">—</b></div><div><small>Bekleyen</small><b id="statPending">—</b></div></div>
+    <div class="panel"><div class="section-head"><h2>Servis kayıtları</h2><button id="refreshAdmin" class="outline">Yenile</button></div><div id="adminServices" class="stack"></div></div>
+    <div class="panel"><h2>Ürün ekle</h2><form id="productForm"><label>Ürün adı<input name="name" required></label><label>Fiyat (₺)<input name="price" type="number" min="0" step="1" required></label><label>Kısa açıklama<input name="description"></label><button class="primary full">Ürünü ekle</button></form></div>
+    <div class="panel"><h2>Mevcut ürünler</h2><div id="adminProducts" class="stack"></div></div>
+  </div>
+</section>
+<section id="settings" class="page">
+ <div class="page-title"><span class="eyebrow">İLK KURULUM</span><h1>Bağlantı ayarları</h1><p>Supabase proje bilgilerini yalnızca kendi cihazında gir. Secret key kullanma.</p></div>
+ <form id="settingsForm" class="panel"><label>Supabase Project URL<input name="url" type="url" placeholder="https://xxxx.supabase.co" required></label><label>Publishable / anon key<textarea name="key" rows="3" required placeholder="sb_publishable_..."></textarea></label><button class="primary full">Bağlantıyı kaydet ve dene</button><p id="settingsMessage" class="hint"></p></form>
+ <div class="notice">Güvenlik: Buraya yalnızca Publishable key (veya eski anon public key) girilir. Secret/service_role key kesinlikle girilmez.</div>
+</section>
+</main>
+<nav class="bottom-nav"><button class="nav active" data-go="home"><span>⌂</span>Ana sayfa</button><button class="nav" data-go="service"><span>＋</span>Servis</button><button class="nav" data-go="products"><span>▦</span>Ürünler</button><button class="nav" data-go="tracking"><span>◷</span>Takip</button><button class="nav" data-go="admin"><span>⚙</span>Yönetim</button></nav>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script>
+</body></html>
